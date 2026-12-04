@@ -1,0 +1,240 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+}
+
+#app {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.app-header h1 {
+    margin-bottom: 8px;
+}
+
+.app-header p {
+    color: #666;
+}
+
+.language-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.language-selector select {
+    padding: 7px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid #ccc;
+}
+
+.tab-button {
+    flex: 1;
+    padding: 12px 6px;
+    border: none;
+    background: transparent;
+    color: #555;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.tab-button.active {
+    color: #2563eb;
+    border-bottom: 3px solid #2563eb;
+    font-weight: bold;
+}
+
+.tab-content {
+    padding: 20px 10px;
+}
+
+.tab-panel {
+    text-align: center;
+    padding: 30px 10px;
+    background: white;
+    border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .tab-button {
+        font-size: 13px;
+    }
+}
+
+
+.meter-manager {
+    text-align: left;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button {
+    padding: 9px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.primary-button {
+    background: #2563eb;
+    color: white;
+}
+
+.secondary-button {
+    background: #e5e7eb;
+    color: #333;
+}
+
+.danger-button {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.meter-form {
+    padding: 16px;
+    margin-bottom: 20px;
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+.meter-form[hidden] {
+    display: none;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.meter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.meter-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+}
+
+.meter-item.selected {
+    border: 2px solid #2563eb;
+}
+
+.meter-select {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #333;
+    text-align: left;
+    cursor: pointer;
+    min-width: 0;
+}
+
+.meter-select span {
+    color: #666;
+    font-size: 13px;
+}
+
+.meter-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.selected-meter {
+    margin-top: 20px;
+    padding: 12px;
+    background: #eff6ff;
+    border-radius: 8px;
+}
+
+.selected-meter h3 {
+    margin-top: 0;
+    font-size: 15px;
+}
+
+.empty-message {
+    text-align: center;
+    color: #777;
+    padding: 20px;
+}
+
+@media (max-width: 480px) {
+    .meter-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .meter-actions {
+        width: 100%;
+    }
+
+    .meter-actions button {
+        flex: 1;
+    }
+}

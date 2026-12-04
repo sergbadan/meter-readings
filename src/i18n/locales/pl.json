@@ -1,0 +1,39 @@
+
+{
+    "app": {
+        "title": "Odczyty liczników",
+        "subtitle": "Śledź i zarządzaj odczytami liczników"
+    },
+    "navigation": {
+        "measurements": "Odczyty",
+        "charts": "Wykresy",
+        "data": "Dane"
+    },
+    "language": {
+        "label": "Język",
+        "en": "Angielski",
+        "pl": "Polski",
+        "ru": "Rosyjski"
+    },
+    "meters": {
+        "title": "Liczniki",
+        "add": "Dodaj licznik",
+        "edit": "Edytuj",
+        "delete": "Usuń",
+        "name": "Nazwa licznika",
+        "unit": "Jednostka pomiaru",
+        "save": "Zapisz",
+        "cancel": "Anuluj",
+        "empty": "Nie dodano jeszcze żadnych liczników",
+        "deleteConfirm": "Usunąć ten licznik i wszystkie jego odczyty?",
+        "selected": "Wybrany licznik"
+    },
+    "validation": {
+        "meterNameRequired": "Wprowadź nazwę licznika.",
+        "meterUnitRequired": "Wprowadź jednostkę pomiaru.",
+        "meterNotFound": "Nie znaleziono licznika."
+    },
+    "common": {
+    "error": "Wystąpił nieoczekiwany błąd."
+    }
+}
