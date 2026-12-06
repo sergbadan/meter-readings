@@ -1,39 +1,57 @@
-    
-{
-    "app": {
-        "title": "Meter Readings",
-        "subtitle": "Track and manage meter readings"
-    },
-    "navigation": {
-        "measurements": "Measurements",
-        "charts": "Charts",
-        "data": "Data"
-    },
-    "language": {
-        "label": "Language",
-        "en": "English",
-        "pl": "Polish",
-        "ru": "Russian"
-    },
-    "meters": {
-        "title": "Meters",
-        "add": "Add meter",
-        "edit": "Edit",
-        "delete": "Delete",
-        "name": "Meter name",
-        "unit": "Measurement unit",
-        "save": "Save",
-        "cancel": "Cancel",
-        "empty": "No meters added yet",
-        "deleteConfirm": "Delete this meter and all its readings?",
-        "selected": "Selected meter"
-    },
-    "validation": {
-        "meterNameRequired": "Enter a meter name.",
-        "meterUnitRequired": "Enter a measurement unit.",
-        "meterNotFound": "Meter not found."
-    },
-    "common": {
-    "error": "An unexpected error occurred."
+    {
+        "app": {
+            "title": "Meter Readings",
+            "subtitle": "Track and manage meter readings"
+        },
+        "navigation": {
+            "measurements": "Measurements",
+            "charts": "Charts",
+            "data": "Data"
+        },
+        "language": {
+            "label": "Language",
+            "en": "English",
+            "pl": "Polish",
+            "ru": "Russian"
+        },
+        "meters": {
+            "title": "Meters",
+            "add": "Add meter",
+            "edit": "Edit",
+            "delete": "Delete",
+            "name": "Meter name",
+            "unit": "Measurement unit",
+            "save": "Save",
+            "cancel": "Cancel",
+            "empty": "No meters added yet",
+            "deleteConfirm": "Delete this meter and all its readings?",
+            "selected": "Selected meter"
+        },
+        "validation": {
+            "meterNameRequired": "Enter a meter name.",
+            "meterUnitRequired": "Enter a measurement unit.",
+            "meterNotFound": "Meter not found.",
+            "readingDateRequired": "Enter a reading date.",
+            "readingDateInvalid": "Enter a valid reading date.",
+            "readingValueRequired": "Enter a reading value.",
+            "readingValueInvalid": "Enter a valid non-negative reading value.",
+            "readingDateExists": "A reading for this meter and date already exists.",
+            "readingNotFound": "Reading not found."
+        },
+        "common": {
+            "error": "An unexpected error occurred."
+        },
+        "readings": {
+            "title": "Readings",
+            "add": "Add reading",
+            "edit": "Edit",
+            "delete": "Delete",
+            "date": "Date",
+            "value": "Value",
+            "actions": "Actions",
+            "save": "Save",
+            "cancel": "Cancel",
+            "empty": "No readings recorded yet",
+            "deleteConfirm": "Delete this reading?"
+        }
     }
-}

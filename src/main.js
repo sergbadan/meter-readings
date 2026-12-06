@@ -8,14 +8,19 @@ import {
 } from './i18n/index.js';
 
 import { db } from './db/database.js';
+
 import { meterService } from './services/meterService.js';
+import { readingService } from './services/readingService.js';
+
 import { renderMeterManager } from './components/meterManager.js';
+import { renderReadingManager } from './components/readingManager.js';
 
 const app = document.querySelector('#app');
 
 let activeTab = 'measurements';
 let selectedMeterId = null;
 let currentMeters = [];
+let currentReadings = [];
 
 function getCurrentLanguage() {
     const language = localStorage.getItem('meter-readings-language');
@@ -33,6 +38,15 @@ function getCurrentLanguage() {
         : 'en';
 }
 
+function getTodayDate() {
+    const now = new Date();
+    const localDate = new Date(
+        now.getTime() - now.getTimezoneOffset() * 60000
+    );
+
+    return localDate.toISOString().slice(0, 10);
+}
+
 function showError(error) {
     console.error(error);
     alert(t(error.message || 'common.error'));
@@ -44,6 +58,14 @@ async function renderApp() {
     if (!currentMeters.some(meter => meter.id === selectedMeterId)) {
         selectedMeterId = currentMeters[0]?.id ?? null;
     }
+
+    const selectedMeter = currentMeters.find(
+        meter => meter.id === selectedMeterId
+    ) ?? null;
+
+    currentReadings = selectedMeter
+        ? await readingService.getAllByMeterId(selectedMeterId)
+        : [];
 
     const language = getCurrentLanguage();
 
@@ -86,7 +108,17 @@ async function renderApp() {
 
         <main class="tab-content">
             ${activeTab === 'measurements'
-                ? renderMeterManager(currentMeters, selectedMeterId)
+                ? `
+                    ${renderMeterManager(currentMeters, selectedMeterId)}
+
+                    ${selectedMeter
+                        ? renderReadingManager(
+                            currentReadings,
+                            selectedMeter
+                        )
+                        : ''
+                    }
+                `
                 : `<section class="tab-panel">
                     ${t(`navigation.${activeTab}`)}
                 </section>`
@@ -95,7 +127,7 @@ async function renderApp() {
     `;
 }
 
-// Navigation and meter actions
+// Navigation and meter/reading actions
 app.addEventListener('click', async event => {
     const tabButton = event.target.closest('[data-tab]');
 
@@ -115,6 +147,8 @@ app.addEventListener('click', async event => {
     const id = Number(actionButton.dataset.id);
 
     try {
+        // Meter actions
+
         if (action === 'add-meter') {
             const form = document.querySelector('#meter-form');
 
@@ -163,6 +197,51 @@ app.addEventListener('click', async event => {
 
             await renderApp();
         }
+
+        // Reading actions
+
+        if (action === 'add-reading') {
+            const form = document.querySelector('#reading-form');
+
+            form.reset();
+
+            document.querySelector('#reading-id').value = '';
+            document.querySelector('#reading-date').value = getTodayDate();
+
+            form.hidden = false;
+            document.querySelector('#reading-date').focus();
+        }
+
+        if (action === 'cancel-reading') {
+            document.querySelector('#reading-form').hidden = true;
+        }
+
+        if (action === 'edit-reading') {
+            const reading = await readingService.getById(id);
+
+            if (!reading) {
+                return;
+            }
+
+            document.querySelector('#reading-id').value = reading.id;
+            document.querySelector('#reading-date').value = reading.date;
+            document.querySelector('#reading-value').value = reading.value;
+
+            const form = document.querySelector('#reading-form');
+            form.hidden = false;
+
+            document.querySelector('#reading-date').focus();
+        }
+
+        if (action === 'delete-reading') {
+            if (!confirm(t('readings.deleteConfirm'))) {
+                return;
+            }
+
+            await readingService.delete(id);
+            await renderApp();
+        }
+
     } catch (error) {
         showError(error);
     }
@@ -186,6 +265,39 @@ app.addEventListener('submit', async event => {
             selectedMeterId = Number(id);
         } else {
             selectedMeterId = await meterService.add(name, unit);
+        }
+
+        await renderApp();
+    } catch (error) {
+        showError(error);
+    }
+});
+
+// Add or update reading
+app.addEventListener('submit', async event => {
+    if (event.target.id !== 'reading-form') {
+        return;
+    }
+
+    event.preventDefault();
+
+    const id = document.querySelector('#reading-id').value;
+    const date = document.querySelector('#reading-date').value;
+    const value = document.querySelector('#reading-value').value;
+
+    try {
+        if (id) {
+            await readingService.update(
+                Number(id),
+                date,
+                value
+            );
+        } else {
+            await readingService.add(
+                selectedMeterId,
+                date,
+                value
+            );
         }
 
         await renderApp();

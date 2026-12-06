@@ -1,4 +1,3 @@
-
 {
     "app": {
         "title": "Odczyty liczników",
@@ -31,9 +30,28 @@
     "validation": {
         "meterNameRequired": "Wprowadź nazwę licznika.",
         "meterUnitRequired": "Wprowadź jednostkę pomiaru.",
-        "meterNotFound": "Nie znaleziono licznika."
+        "meterNotFound": "Nie znaleziono licznika.",
+        "readingDateRequired": "Wprowadź datę odczytu.",
+        "readingDateInvalid": "Wprowadź prawidłową datę odczytu.",
+        "readingValueRequired": "Wprowadź wartość odczytu.",
+        "readingValueInvalid": "Wprowadź prawidłową, nieujemną wartość odczytu.",
+        "readingDateExists": "Odczyt tego licznika z podaną datą już istnieje.",
+        "readingNotFound": "Nie znaleziono odczytu."
     },
     "common": {
-    "error": "Wystąpił nieoczekiwany błąd."
+        "error": "Wystąpił nieoczekiwany błąd."
+    },
+    "readings": {
+        "title": "Odczyty",
+        "add": "Dodaj odczyt",
+        "edit": "Edytuj",
+        "delete": "Usuń",
+        "date": "Data",
+        "value": "Wartość",
+        "actions": "Akcje",
+        "save": "Zapisz",
+        "cancel": "Anuluj",
+        "empty": "Brak zapisanych odczytów",
+        "deleteConfirm": "Usunąć ten odczyt?"
     }
 }
