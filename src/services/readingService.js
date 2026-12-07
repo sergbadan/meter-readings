@@ -23,15 +23,18 @@ function validateReading(date, value) {
         throw new Error('validation.readingDateInvalid');
     }
 
-    const parsedDate = new Date(`${date}T00:00:00`);
+    const [year, month, day] = date.split('-').map(Number);
+
+    const parsedDate = new Date(year, month - 1, day);
 
     if (
-        Number.isNaN(parsedDate.getTime()) ||
-        //parsedDate.toISOString().slice(0, 10) !== date
-        parsedDate.toLocaleDateString('en-CA') !== date // TODO Check !
+        parsedDate.getFullYear() !== year ||
+        parsedDate.getMonth() !== month - 1 ||
+        parsedDate.getDate() !== day
     ) {
         throw new Error('validation.readingDateInvalid');
     }
+
 
     if (value === '' || value === null || value === undefined) {
         throw new Error('validation.readingValueRequired');
