@@ -60,5 +60,16 @@
         "noMeter": "Wybierz licznik, aby wyświetlić wykres",
         "date": "Data",
         "value": "Odczyt"
+    },
+    "period": {
+        "label": "Okres",
+        "last30Days": "Ostatnie 30 dni",
+        "last3Months": "Ostatnie 3 miesiące",
+        "last6Months": "Ostatnie 6 miesięcy",
+        "last12Months": "Ostatnie 12 miesięcy",
+        "all": "Wszystkie odczyty",
+        "custom": "Własny okres",
+        "from": "Od",
+        "to": "Do"
     }
 }

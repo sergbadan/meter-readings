@@ -255,3 +255,28 @@ body {
     font-size: 0.75em;
     opacity: 0.7;
 }
+
+.chart-period {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.chart-period select {
+    flex: 1;
+    min-width: 0;
+}
+
+.custom-period {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.custom-period input {
+    min-width: 0;
+    flex: 1;
+}

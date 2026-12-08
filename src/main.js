@@ -18,7 +18,8 @@ import { renderReadingManager } from './components/readingManager.js';
 import {
     renderChartManager,
     createReadingsChart,
-    destroyReadingsChart
+    destroyReadingsChart,
+    filterReadingsByPeriod
 } from './components/chartManager.js';
 
 const appVersion = '0.1.0';
@@ -29,6 +30,9 @@ let activeTab = 'measurements';
 let selectedMeterId = null;
 let currentMeters = [];
 let currentReadings = [];
+let selectedChartPeriod = 'last3Months';
+let customStartDate = '';
+let customEndDate = '';
 
 function getCurrentLanguage() {
     const language = localStorage.getItem('meter-readings-language');
@@ -77,6 +81,12 @@ async function renderApp() {
         ? await readingService.getAllByMeterId(selectedMeterId)
         : [];
 
+    const chartReadings = filterReadingsByPeriod(
+        currentReadings,
+        selectedChartPeriod,
+        customStartDate,
+        customEndDate
+    );
     const language = getCurrentLanguage();
 
     document.documentElement.lang = language;
@@ -134,7 +144,13 @@ async function renderApp() {
                       }
                   `
                   : activeTab === 'charts'
-                      ? renderChartManager(currentReadings, selectedMeter)
+                      ? renderChartManager(
+                          currentReadings,
+                          selectedMeter,
+                          selectedChartPeriod,
+                          customStartDate,
+                          customEndDate
+                      )
                       : `<section class="tab-panel">
                           ${t(`navigation.${activeTab}`)}
                       </section>`
@@ -148,7 +164,7 @@ async function renderApp() {
         if (canvas) {
             createReadingsChart(
                 canvas,
-                currentReadings,
+                chartReadings,
                 selectedMeter
             );
         }
@@ -342,6 +358,23 @@ app.addEventListener('change', async event => {
 
     await changeLanguage(event.target.value);
     await renderApp();
+});
+
+app.addEventListener('change', async (event) => {
+    if (event.target.id === 'chart-period') {
+        selectedChartPeriod = event.target.value;
+        await renderApp();
+    }
+
+    if (event.target.id === 'chart-period-from') {
+        customStartDate = event.target.value;
+        await renderApp();
+    }
+
+    if (event.target.id === 'chart-period-to') {
+        customEndDate = event.target.value;
+        await renderApp();
+    }
 });
 
 await renderApp();
