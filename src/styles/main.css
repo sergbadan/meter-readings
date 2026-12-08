@@ -249,3 +249,9 @@ body {
 .chart-manager {
     margin-top: 24px;
 }
+
+.app-version {
+    margin-left: 6px;
+    font-size: 0.75em;
+    opacity: 0.7;
+}

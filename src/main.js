@@ -21,6 +21,8 @@ import {
     destroyReadingsChart
 } from './components/chartManager.js';
 
+const appVersion = '0.1.0';
+
 const app = document.querySelector('#app');
 
 let activeTab = 'measurements';
@@ -83,7 +85,11 @@ async function renderApp() {
     app.innerHTML = `
         <header class="app-header">
             <h1>${t('app.title')}</h1>
-            <p>${t('app.subtitle')}</p>
+
+            <p class="subtitle">
+                ${t('app.subtitle')}
+                <span class="app-version">v. ${appVersion}</span>
+            </p>
 
             <div class="language-selector">
                 <label for="language-select">
