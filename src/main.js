@@ -15,6 +15,12 @@ import { readingService } from './services/readingService.js';
 import { renderMeterManager } from './components/meterManager.js';
 import { renderReadingManager } from './components/readingManager.js';
 
+import {
+    renderChartManager,
+    createReadingsChart,
+    destroyReadingsChart
+} from './components/chartManager.js';
+
 const app = document.querySelector('#app');
 
 let activeTab = 'measurements';
@@ -53,6 +59,8 @@ function showError(error) {
 }
 
 async function renderApp() {
+    destroyReadingsChart();
+
     currentMeters = await meterService.getAll();
 
     if (!currentMeters.some(meter => meter.id === selectedMeterId)) {
@@ -107,24 +115,38 @@ async function renderApp() {
         </nav>
 
         <main class="tab-content">
-            ${activeTab === 'measurements'
-                ? `
-                    ${renderMeterManager(currentMeters, selectedMeterId)}
+              ${activeTab === 'measurements'
+                  ? `
+                      ${renderMeterManager(currentMeters, selectedMeterId)}
 
-                    ${selectedMeter
-                        ? renderReadingManager(
-                            currentReadings,
-                            selectedMeter
-                        )
-                        : ''
-                    }
-                `
-                : `<section class="tab-panel">
-                    ${t(`navigation.${activeTab}`)}
-                </section>`
-            }
-        </main>
+                      ${selectedMeter
+                          ? renderReadingManager(
+                              currentReadings,
+                              selectedMeter
+                          )
+                          : ''
+                      }
+                  `
+                  : activeTab === 'charts'
+                      ? renderChartManager(currentReadings, selectedMeter)
+                      : `<section class="tab-panel">
+                          ${t(`navigation.${activeTab}`)}
+                      </section>`
+              }
+          </main>
     `;
+
+    if (activeTab === 'charts') {
+        const canvas = document.querySelector('#readings-chart');
+
+        if (canvas) {
+            createReadingsChart(
+                canvas,
+                currentReadings,
+                selectedMeter
+            );
+        }
+    }
 }
 
 // Navigation and meter/reading actions

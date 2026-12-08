@@ -53,5 +53,12 @@
             "cancel": "Cancel",
             "empty": "No readings recorded yet",
             "deleteConfirm": "Delete this reading?"
+        },
+        "charts": {
+            "title": "Reading history",
+            "empty": "No readings available for this meter",
+            "noMeter": "Select a meter to display its chart",
+            "date": "Date",
+            "value": "Reading"
         }
     }

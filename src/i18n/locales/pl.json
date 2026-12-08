@@ -53,5 +53,12 @@
         "cancel": "Anuluj",
         "empty": "Brak zapisanych odczytów",
         "deleteConfirm": "Usunąć ten odczyt?"
+    },
+    "charts": {
+        "title": "Historia odczytów",
+        "empty": "Brak odczytów dla tego licznika",
+        "noMeter": "Wybierz licznik, aby wyświetlić wykres",
+        "date": "Data",
+        "value": "Odczyt"
     }
 }
