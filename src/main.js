@@ -22,7 +22,9 @@ import {
     filterReadingsByPeriod
 } from './components/chartManager.js';
 
-const appVersion = '0.1.0';
+import packageJson from '../package.json';
+
+const appVersion = packageJson.version;
 
 const app = document.querySelector('#app');
 
