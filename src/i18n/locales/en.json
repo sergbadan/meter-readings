@@ -70,6 +70,7 @@
             "all": "All readings",
             "custom": "Custom period",
             "from": "From",
-            "to": "To"
+            "to": "To",
+            "invalidRange": "Start date must not be later than end date"
         }
     }

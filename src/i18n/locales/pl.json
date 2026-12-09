@@ -70,6 +70,7 @@
         "all": "Wszystkie odczyty",
         "custom": "Własny okres",
         "from": "Od",
-        "to": "Do"
+        "to": "Do",
+        "invalidRange": "Data początkowa nie może być późniejsza niż data końcowa"
     }
 }

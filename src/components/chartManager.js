@@ -120,33 +120,36 @@ export function renderChartManager(
 
     return `
         <section class="chart-manager">
-            <h2>${t('charts.title')}</h2>
+            <div class="chart-header">
+                <h2>${t('charts.title')}</h2>
 
-            <div class="chart-period">
-                <label for="chart-period">
+                <div class="chart-period">
+                    <label for="chart-period">
                     ${t('period.label')}
-                </label>
+                    </label>
 
-                <select id="chart-period">
-                    <option value="last30Days" ${selectedPeriod === 'last30Days' ? 'selected' : ''}>
-                        ${t('period.last30Days')}
-                    </option>
-                    <option value="last3Months" ${selectedPeriod === 'last3Months' ? 'selected' : ''}>
-                        ${t('period.last3Months')}
-                    </option>
-                    <option value="last6Months" ${selectedPeriod === 'last6Months' ? 'selected' : ''}>
-                        ${t('period.last6Months')}
-                    </option>
-                    <option value="last12Months" ${selectedPeriod === 'last12Months' ? 'selected' : ''}>
-                        ${t('period.last12Months')}
-                    </option>
-                    <option value="all" ${selectedPeriod === 'all' ? 'selected' : ''}>
-                        ${t('period.all')}
-                    </option>
-                    <option value="custom" ${selectedPeriod === 'custom' ? 'selected' : ''}>
-                        ${t('period.custom')}
-                    </option>
-                </select>
+                    <select id="chart-period">
+                        <option value="last30Days" ${selectedPeriod === 'last30Days' ? 'selected' : ''}>
+                            ${t('period.last30Days')}
+                        </option>
+                        <option value="last3Months" ${selectedPeriod === 'last3Months' ? 'selected' : ''}>
+                            ${t('period.last3Months')}
+                        </option>
+                        <option value="last6Months" ${selectedPeriod === 'last6Months' ? 'selected' : ''}>
+                            ${t('period.last6Months')}
+                        </option>
+                        <option value="last12Months" ${selectedPeriod === 'last12Months' ? 'selected' : ''}>
+                            ${t('period.last12Months')}
+                        </option>
+                        <option value="all" ${selectedPeriod === 'all' ? 'selected' : ''}>
+                            ${t('period.all')}
+                        </option>
+                        <option value="custom" ${selectedPeriod === 'custom' ? 'selected' : ''}>
+                            ${t('period.custom')}
+                        </option>
+                    </select>
+                </div>
+    </div>
                 ${selectedPeriod === 'custom' ? `
                     <div class="custom-period">
                         <label for="chart-period-from">
@@ -168,6 +171,12 @@ export function renderChartManager(
                         >
                     </div>
                 ` : ''}
+                ${customStartDate && customEndDate &&
+                    customStartDate > customEndDate ? `
+                        <p class="error-message">
+                            ${t('period.invalidRange')}
+                        </p>
+                    ` : ''}
             </div>
 
             <div class="chart-container">
