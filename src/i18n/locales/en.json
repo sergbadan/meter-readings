@@ -87,6 +87,9 @@
             "cancel": "Cancel",
             "rename": "Rename",
             "delete": "Delete",
-            "deleteConfirm": "Delete this dataset and all its meters and readings?"
+            "deleteConfirm": "Delete this dataset and all its meters and readings?",
+            "active": "Active dataset",
+            "localStorage": "Stored locally on this device",
+            "noDatasets": "No datasets available. Create your first dataset."
         }
     }

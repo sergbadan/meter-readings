@@ -30,24 +30,80 @@ export function renderDatasetManager(datasets, selectedDatasetId) {
                 </button>
             </div>
 
-            <div class="form-group">
-                <label for="dataset-select">
-                    ${t('datasets.select')}
-                </label>
+            ${selectedDataset ? `
+                <div class="active-dataset-card">
 
-                <select id="dataset-select">
-                    ${datasets.map(dataset => `
-                        <option
-                            value="${dataset.id}"
-                            ${dataset.id === selectedDatasetId ? 'selected' : ''}
+                    <div class="active-dataset-header">
+                        <span class="dataset-status">
+                            ${t('datasets.active')}
+                        </span>
+                    </div>
+
+                    <h3 class="active-dataset-name">
+                        ${escapeHtml(
+                            selectedDataset.name || t('datasets.unnamed')
+                        )}
+                    </h3>
+
+                    <div class="dataset-storage">
+                        ${t('datasets.localStorage')}
+                    </div>
+
+                    <div class="dataset-actions">
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            data-action="edit-dataset"
+                            data-id="${selectedDataset.id}"
                         >
-                            ${escapeHtml(dataset.name || t('datasets.unnamed'))}
-                        </option>
-                    `).join('')}
-                </select>
-            </div>
+                            ${t('datasets.rename')}
+                        </button>
+
+                        <button
+                            type="button"
+                            class="danger-button"
+                            data-action="delete-dataset"
+                            data-id="${selectedDataset.id}"
+                            ${datasets.length <= 1 ? 'disabled' : ''}
+                        >
+                            ${t('datasets.delete')}
+                        </button>
+                    </div>
+
+                </div>
+            ` : `
+                <p class="empty-message">
+                    ${t('datasets.noDatasets')}
+                </p>
+            `}
+
+            ${datasets.length > 0 ? `
+                <div class="dataset-selector-group">
+
+                    <label for="dataset-select">
+                        ${t('datasets.select')}
+                    </label>
+
+                    <select id="dataset-select">
+                        ${datasets.map(dataset => `
+                            <option
+                                value="${dataset.id}"
+                                ${dataset.id === selectedDatasetId
+                                    ? 'selected'
+                                    : ''}
+                            >
+                                ${escapeHtml(
+                                    dataset.name || t('datasets.unnamed')
+                                )}
+                            </option>
+                        `).join('')}
+                    </select>
+
+                </div>
+            ` : ''}
 
             <form id="dataset-form" class="dataset-form" hidden>
+
                 <input type="hidden" id="dataset-id">
 
                 <div class="form-group">
@@ -79,29 +135,8 @@ export function renderDatasetManager(datasets, selectedDatasetId) {
                         ${t('datasets.cancel')}
                     </button>
                 </div>
+
             </form>
-
-            ${selectedDataset ? `
-                <div class="dataset-actions">
-                    <button
-                        type="button"
-                        class="secondary-button"
-                        data-action="edit-dataset"
-                        data-id="${selectedDataset.id}"
-                    >
-                        ${t('datasets.rename')}
-                    </button>
-
-                    <button
-                        type="button"
-                        class="danger-button"
-                        data-action="delete-dataset"
-                        data-id="${selectedDataset.id}"
-                    >
-                        ${t('datasets.delete')}
-                    </button>
-                </div>
-            ` : ''}
 
         </section>
     `;

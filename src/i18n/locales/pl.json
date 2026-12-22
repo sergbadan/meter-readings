@@ -87,6 +87,9 @@
         "cancel": "Anuluj",
         "rename": "Zmień nazwę",
         "delete": "Usuń",
-        "deleteConfirm": "Usunąć ten zestaw danych oraz wszystkie jego liczniki i odczyty?"
+        "deleteConfirm": "Usunąć ten zestaw danych oraz wszystkie jego liczniki i odczyty?",
+        "active": "Aktywny zestaw danych",
+        "localStorage": "Przechowywany lokalnie na tym urządzeniu",
+        "noDatasets": "Brak zestawów danych. Utwórz pierwszy zestaw."
     }
 }
