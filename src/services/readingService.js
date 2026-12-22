@@ -3,28 +3,25 @@ import { readingRepository } from '../db/repositories/readingRepository.js';
 import { meterRepository } from '../db/repositories/meterRepository.js';
 
 import {
+    METER_FIELDS,
     READING_FIELDS
 } from '../config/fields.js';
-
 
 function validateReading(date, value) {
     if (!date) {
         throw new Error('validation.readingDateRequired');
     }
 
-    // Normalize dd.MM.yyyy to yyyy-MM-dd
     if (/^\d{2}\.\d{2}\.\d{4}$/.test(date)) {
         const [day, month, year] = date.split('.');
         date = `${year}-${month}-${day}`;
     }
 
-    // Validate ISO date format
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
         throw new Error('validation.readingDateInvalid');
     }
 
     const [year, month, day] = date.split('-').map(Number);
-
     const parsedDate = new Date(year, month - 1, day);
 
     if (
@@ -34,7 +31,6 @@ function validateReading(date, value) {
     ) {
         throw new Error('validation.readingDateInvalid');
     }
-
 
     if (value === '' || value === null || value === undefined) {
         throw new Error('validation.readingValueRequired');
@@ -52,9 +48,13 @@ function validateReading(date, value) {
     };
 }
 
+async function validateMeter(datasetId, meterId) {
+    const meter = await meterRepository.getById(meterId);
 
-async function validateMeter(meterId) {
-    if (!meterId || !(await meterRepository.getById(meterId))) {
+    if (
+        !meter ||
+        meter[METER_FIELDS.DATASET_ID] !== datasetId
+    ) {
         throw new Error('validation.meterNotFound');
     }
 }
@@ -73,9 +73,22 @@ async function validateUniqueDate(meterId, date, excludedReadingId = null) {
     }
 }
 
+async function validateReadingInDataset(datasetId, id) {
+    const reading = await readingRepository.getById(id);
+
+    if (
+        !reading ||
+        reading[READING_FIELDS.DATASET_ID] !== datasetId
+    ) {
+        throw new Error('validation.readingNotFound');
+    }
+
+    return reading;
+}
+
 export const readingService = {
-    async getAllByMeterId(meterId) {
-        await validateMeter(meterId);
+    async getAllByMeterId(datasetId, meterId) {
+        await validateMeter(datasetId, meterId);
 
         return readingRepository.getAllByMeterId(meterId);
     },
@@ -84,26 +97,23 @@ export const readingService = {
         return readingRepository.getById(id);
     },
 
-    async add(meterId, date, value) {
-        await validateMeter(meterId);
+    async add(datasetId, meterId, date, value) {
+        await validateMeter(datasetId, meterId);
 
         const validated = validateReading(date, value);
 
         await validateUniqueDate(meterId, validated.date);
 
         return readingRepository.add(
+            datasetId,
             meterId,
             validated.date,
             validated.value
         );
     },
 
-    async update(id, date, value) {
-        const reading = await readingRepository.getById(id);
-
-        if (!reading) {
-            throw new Error('validation.readingNotFound');
-        }
+    async update(datasetId, id, date, value) {
+        const reading = await validateReadingInDataset(datasetId, id);
 
         const validated = validateReading(date, value);
 
@@ -119,12 +129,8 @@ export const readingService = {
         });
     },
 
-    async delete(id) {
-        const reading = await readingRepository.getById(id);
-
-        if (!reading) {
-            throw new Error('validation.readingNotFound');
-        }
+    async delete(datasetId, id) {
+        await validateReadingInDataset(datasetId, id);
 
         return readingRepository.delete(id);
     }

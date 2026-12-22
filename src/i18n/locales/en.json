@@ -36,7 +36,11 @@
             "readingValueRequired": "Enter a reading value.",
             "readingValueInvalid": "Enter a valid non-negative reading value.",
             "readingDateExists": "A reading for this meter and date already exists.",
-            "readingNotFound": "Reading not found."
+            "readingNotFound": "Reading not found.",
+            "datasetNameRequired": "Enter a dataset name.",
+            "datasetNameExists": "A dataset with this name already exists.",
+            "datasetNotFound": "Dataset not found.",
+            "lastDataset": "You cannot delete the last remaining dataset."
         },
         "common": {
             "error": "An unexpected error occurred."
@@ -72,5 +76,17 @@
             "from": "From",
             "to": "To",
             "invalidRange": "Start date must not be later than end date"
+        },
+        "datasets": {
+            "title": "Datasets",
+            "select": "Active dataset",
+            "add": "New dataset",
+            "name": "Dataset name",
+            "unnamed": "Unnamed dataset",
+            "save": "Save",
+            "cancel": "Cancel",
+            "rename": "Rename",
+            "delete": "Delete",
+            "deleteConfirm": "Delete this dataset and all its meters and readings?"
         }
     }

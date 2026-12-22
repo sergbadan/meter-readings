@@ -6,20 +6,23 @@ import {
 } from '../../config/fields.js';
 
 export const meterRepository = {
-    async getAll() {
+    async getAll(datasetId) {
         return db.meters
-            .orderBy(METER_FIELDS.NAME)
-            .toArray();
+            .where(METER_FIELDS.DATASET_ID)
+            .equals(datasetId)
+            .sortBy(METER_FIELDS.NAME);
     },
 
     async getById(id) {
         return db.meters.get(id);
     },
 
-    async add(name, unit) {
+    async add(datasetId, name, unit) {
         const now = new Date().toISOString();
 
         return db.meters.add({
+            [METER_FIELDS.DATASET_ID]: datasetId,
+            [METER_FIELDS.EXTERNAL_ID]: crypto.randomUUID(),
             [METER_FIELDS.NAME]: name,
             [METER_FIELDS.UNIT]: unit,
             [METER_FIELDS.CREATED_AT]: now,

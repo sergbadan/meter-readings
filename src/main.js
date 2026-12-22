@@ -11,9 +11,12 @@ import { db } from './db/database.js';
 
 import { meterService } from './services/meterService.js';
 import { readingService } from './services/readingService.js';
+import { datasetService } from './services/datasetService.js';
+import { renderDatasetManager } from './components/datasetManager.js';
 
 import { renderMeterManager } from './components/meterManager.js';
 import { renderReadingManager } from './components/readingManager.js';
+import { datasetRepository } from './db/repositories/datasetRepository.js';
 
 import {
     renderChartManager,
@@ -30,6 +33,7 @@ const app = document.querySelector('#app');
 
 let activeTab = 'measurements';
 let selectedMeterId = null;
+let selectedDatasetId = null;
 let currentMeters = [];
 let currentReadings = [];
 let selectedChartPeriod = 'last3Months';
@@ -69,7 +73,15 @@ function showError(error) {
 async function renderApp() {
     destroyReadingsChart();
 
-    currentMeters = await meterService.getAll();
+    const datasets = await datasetRepository.getAll();
+
+    if (!datasets.some(dataset => dataset.id === selectedDatasetId)) {
+        selectedDatasetId = datasets[0]?.id ?? null;
+    }
+
+    currentMeters = selectedDatasetId
+        ? await meterService.getAll(selectedDatasetId)
+        : [];
 
     if (!currentMeters.some(meter => meter.id === selectedMeterId)) {
         selectedMeterId = currentMeters[0]?.id ?? null;
@@ -80,7 +92,10 @@ async function renderApp() {
     ) ?? null;
 
     currentReadings = selectedMeter
-        ? await readingService.getAllByMeterId(selectedMeterId)
+        ? await readingService.getAllByMeterId(
+            selectedDatasetId,
+            selectedMeterId
+        )
         : [];
 
     const chartReadings = filterReadingsByPeriod(
@@ -153,9 +168,9 @@ async function renderApp() {
                           customStartDate,
                           customEndDate
                       )
-                      : `<section class="tab-panel">
-                          ${t(`navigation.${activeTab}`)}
-                      </section>`
+                      : activeTab === 'data'
+                        ? renderDatasetManager(datasets, selectedDatasetId)
+                        : ''
               }
           </main>
     `;
@@ -193,6 +208,56 @@ app.addEventListener('click', async event => {
     const id = Number(actionButton.dataset.id);
 
     try {
+        // Dataset actions
+
+        if (action === 'add-dataset') {
+            const form = document.querySelector('#dataset-form');
+
+            form.reset();
+            document.querySelector('#dataset-id').value = '';
+
+            form.hidden = false;
+            document.querySelector('#dataset-name').focus();
+            return;
+        }
+
+        if (action === 'cancel-dataset') {
+            document.querySelector('#dataset-form').hidden = true;
+            return;
+        }
+
+        if (action === 'edit-dataset') {
+            const datasets = await datasetService.getAll();
+            const dataset = datasets.find(item => item.id === id);
+
+            if (!dataset) {
+                return;
+            }
+
+            document.querySelector('#dataset-id').value = dataset.id;
+            document.querySelector('#dataset-name').value = dataset.name;
+
+            const form = document.querySelector('#dataset-form');
+            form.hidden = false;
+
+            document.querySelector('#dataset-name').focus();
+            return;
+        }
+
+        if (action === 'delete-dataset') {
+            if (!confirm(t('datasets.deleteConfirm'))) {
+                return;
+            }
+
+            await datasetService.delete(id);
+
+            selectedDatasetId = null;
+            selectedMeterId = null;
+
+            await renderApp();
+            return;
+        }
+
         // Meter actions
 
         if (action === 'add-meter') {
@@ -235,7 +300,7 @@ app.addEventListener('click', async event => {
                 return;
             }
 
-            await meterService.delete(id);
+            await meterService.delete(selectedDatasetId, id);
 
             if (selectedMeterId === id) {
                 selectedMeterId = null;
@@ -284,7 +349,7 @@ app.addEventListener('click', async event => {
                 return;
             }
 
-            await readingService.delete(id);
+            await readingService.delete(selectedDatasetId, id);
             await renderApp();
         }
 
@@ -307,10 +372,15 @@ app.addEventListener('submit', async event => {
 
     try {
         if (id) {
-            await meterService.update(Number(id), name, unit);
+            await meterService.update(
+                selectedDatasetId,
+                Number(id),
+                name,
+                unit
+            );
             selectedMeterId = Number(id);
         } else {
-            selectedMeterId = await meterService.add(name, unit);
+            selectedMeterId = await meterService.add(selectedDatasetId, name, unit);
         }
 
         await renderApp();
@@ -334,12 +404,14 @@ app.addEventListener('submit', async event => {
     try {
         if (id) {
             await readingService.update(
+                selectedDatasetId,
                 Number(id),
                 date,
                 value
             );
         } else {
             await readingService.add(
+                selectedDatasetId,
                 selectedMeterId,
                 date,
                 value
@@ -359,6 +431,47 @@ app.addEventListener('change', async event => {
     }
 
     await changeLanguage(event.target.value);
+    await renderApp();
+});
+
+// Add or update dataset
+app.addEventListener('submit', async event => {
+    if (event.target.id !== 'dataset-form') {
+        return;
+    }
+
+    event.preventDefault();
+
+    const id = document.querySelector('#dataset-id').value;
+    const name = document.querySelector('#dataset-name').value;
+
+    try {
+        if (id) {
+            await datasetService.update(Number(id), name);
+        } else {
+            selectedDatasetId = await datasetService.add(name);
+        }
+
+        selectedMeterId = null;
+
+        await renderApp();
+
+    } catch (error) {
+        showError(error);
+    }
+});
+
+// Dataset selection
+app.addEventListener('change', async event => {
+    if (event.target.id !== 'dataset-select') {
+        return;
+    }
+
+    selectedDatasetId = Number(event.target.value);
+
+    // Reset selected meter when switching datasets.
+    selectedMeterId = null;
+
     await renderApp();
 });
 

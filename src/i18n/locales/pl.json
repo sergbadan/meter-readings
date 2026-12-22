@@ -36,7 +36,11 @@
         "readingValueRequired": "Wprowadź wartość odczytu.",
         "readingValueInvalid": "Wprowadź prawidłową, nieujemną wartość odczytu.",
         "readingDateExists": "Odczyt tego licznika z podaną datą już istnieje.",
-        "readingNotFound": "Nie znaleziono odczytu."
+        "readingNotFound": "Nie znaleziono odczytu.",
+        "datasetNameRequired": "Wprowadź nazwę zestawu danych.",
+        "datasetNameExists": "Zestaw danych o tej nazwie już istnieje.",
+        "datasetNotFound": "Nie znaleziono zestawu danych.",
+        "lastDataset": "Nie można usunąć ostatniego zestawu danych."
     },
     "common": {
         "error": "Wystąpił nieoczekiwany błąd."
@@ -72,5 +76,17 @@
         "from": "Od",
         "to": "Do",
         "invalidRange": "Data początkowa nie może być późniejsza niż data końcowa"
+    },
+    "datasets": {
+        "title": "Zestawy danych",
+        "select": "Aktywny zestaw danych",
+        "add": "Nowy zestaw",
+        "name": "Nazwa zestawu danych",
+        "unnamed": "Zestaw bez nazwy",
+        "save": "Zapisz",
+        "cancel": "Anuluj",
+        "rename": "Zmień nazwę",
+        "delete": "Usuń",
+        "deleteConfirm": "Usunąć ten zestaw danych oraz wszystkie jego liczniki i odczyty?"
     }
 }

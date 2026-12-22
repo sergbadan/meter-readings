@@ -12,32 +12,43 @@ function validateMeter(name, unit) {
     }
 }
 
+async function validateMeterInDataset(datasetId, meterId) {
+    const meter = await meterRepository.getById(meterId);
+
+    if (!meter || meter[METER_FIELDS.DATASET_ID] !== datasetId) {
+        throw new Error('validation.meterNotFound');
+    }
+
+    return meter;
+}
+
 export const meterService = {
-    async getAll() {
-        return meterRepository.getAll();
+    async getAll(datasetId) {
+        return meterRepository.getAll(datasetId);
     },
 
     async getById(id) {
         return meterRepository.getById(id);
     },
 
-    async add(name, unit) {
+    async add(datasetId, name, unit) {
         validateMeter(name, unit);
 
+        if (!datasetId) {
+            throw new Error('validation.datasetNotFound');
+        }
+
         return meterRepository.add(
+            datasetId,
             name.trim(),
             unit.trim()
         );
     },
 
-    async update(id, name, unit) {
+    async update(datasetId, id, name, unit) {
         validateMeter(name, unit);
 
-        const meter = await meterRepository.getById(id);
-
-        if (!meter) {
-            throw new Error('validation.meterNotFound');
-        }
+        await validateMeterInDataset(datasetId, id);
 
         return meterRepository.update(id, {
             [METER_FIELDS.NAME]: name.trim(),
@@ -45,12 +56,8 @@ export const meterService = {
         });
     },
 
-    async delete(id) {
-        const meter = await meterRepository.getById(id);
-
-        if (!meter) {
-            throw new Error('validation.meterNotFound');
-        }
+    async delete(datasetId, id) {
+        await validateMeterInDataset(datasetId, id);
 
         return meterRepository.delete(id);
     }

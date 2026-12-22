@@ -16,16 +16,17 @@ export const readingRepository = {
     },
 
     async getByMeterAndDate(meterId, date) {
-    return db.readings
-        .where('[meterId+date]')
-        .equals([meterId, date])
-        .first();
+        return db.readings
+            .where('[meterId+date]')
+            .equals([meterId, date])
+            .first();
     },
 
-    async add(meterId, date, value) {
+    async add(datasetId, meterId, date, value) {
         const now = new Date().toISOString();
 
         return db.readings.add({
+            [READING_FIELDS.DATASET_ID]: datasetId,
             [READING_FIELDS.METER_ID]: meterId,
             [READING_FIELDS.DATE]: date,
             [READING_FIELDS.VALUE]: value,
