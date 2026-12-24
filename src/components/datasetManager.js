@@ -52,21 +52,24 @@ export function renderDatasetManager(datasets, selectedDatasetId) {
                     <div class="dataset-actions">
                         <button
                             type="button"
-                            class="secondary-button"
+                            class="secondary-button dataset-icon-button"
                             data-action="edit-dataset"
                             data-id="${selectedDataset.id}"
+                            title="${t('datasets.rename')}"
+                            aria-label="${t('datasets.rename')}"
                         >
-                            ${t('datasets.rename')}
+                            ✏️
                         </button>
 
                         <button
                             type="button"
-                            class="danger-button"
+                            class="danger-button dataset-icon-button"
                             data-action="delete-dataset"
                             data-id="${selectedDataset.id}"
-                            ${datasets.length <= 1 ? 'disabled' : ''}
+                            title="${t('datasets.delete')}"
+                            aria-label="${t('datasets.delete')}"
                         >
-                            ${t('datasets.delete')}
+                            🗑️
                         </button>
                     </div>
 
