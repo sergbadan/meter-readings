@@ -102,20 +102,24 @@ export function renderReadingManager(readings, selectedMeter) {
                                             <div class="reading-actions">
                                                 <button
                                                     type="button"
-                                                    class="secondary-button"
+                                                    class="secondary-button icon-action-button"
                                                     data-action="edit-reading"
                                                     data-id="${reading.id}"
+                                                    title="${t('readings.edit')}"
+                                                    aria-label="${t('readings.edit')}"
                                                 >
-                                                    ${t('readings.edit')}
+                                                    ✏️
                                                 </button>
 
                                                 <button
                                                     type="button"
-                                                    class="danger-button"
+                                                    class="danger-button icon-action-button"
                                                     data-action="delete-reading"
                                                     data-id="${reading.id}"
+                                                    title="${t('readings.delete')}"
+                                                    aria-label="${t('readings.delete')}"
                                                 >
-                                                    ${t('readings.delete')}
+                                                    🗑️
                                                 </button>
                                             </div>
                                         </td>

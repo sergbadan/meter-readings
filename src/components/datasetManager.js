@@ -52,7 +52,7 @@ export function renderDatasetManager(datasets, selectedDatasetId) {
                     <div class="dataset-actions">
                         <button
                             type="button"
-                            class="secondary-button dataset-icon-button"
+                            class="secondary-button dataset-icon-button icon-action-button"
                             data-action="edit-dataset"
                             data-id="${selectedDataset.id}"
                             title="${t('datasets.rename')}"
@@ -63,7 +63,7 @@ export function renderDatasetManager(datasets, selectedDatasetId) {
 
                         <button
                             type="button"
-                            class="danger-button dataset-icon-button"
+                            class="danger-button dataset-icon-button icon-action-button"
                             data-action="delete-dataset"
                             data-id="${selectedDataset.id}"
                             title="${t('datasets.delete')}"

@@ -397,3 +397,20 @@ body {
         padding: 9px;
     }
 }
+
+/* Icon action buttons */
+
+.icon-action-button {
+    background: transparent;
+    padding: 6px;
+    min-width: 36px;
+    min-height: 36px;
+}
+
+.icon-action-button:hover {
+    background: #e5e7eb;
+}
+
+.icon-action-button.danger-button:hover {
+    background: #fee2e2;
+}

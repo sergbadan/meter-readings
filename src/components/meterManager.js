@@ -98,21 +98,25 @@ export function renderMeterManager(meters, selectedMeterId) {
                             <div class="meter-actions">
                                 <button
                                     type="button"
-                                    class="secondary-button"
+                                    class="secondary-button icon-action-button"
                                     data-action="edit-meter"
                                     data-id="${meter.id}"
+                                    title="${t('meters.edit')}"
+                                    aria-label="${t('meters.edit')}"
                                 >
-                                    ${t('meters.edit')}
+                                    ✏️
                                 </button>
 
-                                <button
-                                    type="button"
-                                    class="danger-button"
-                                    data-action="delete-meter"
-                                    data-id="${meter.id}"
-                                >
-                                    ${t('meters.delete')}
-                                </button>
+                               <button
+                                type="button"
+                                class="danger-button icon-action-button"
+                                data-action="delete-meter"
+                                data-id="${meter.id}"
+                                title="${t('meters.delete')}"
+                                aria-label="${t('meters.delete')}"
+                            >
+                                🗑️
+                            </button>
                             </div>
                         </div>
                     `).join('')
