@@ -40,7 +40,8 @@
             "datasetNameRequired": "Enter a dataset name.",
             "datasetNameExists": "A dataset with this name already exists.",
             "datasetNotFound": "Dataset not found.",
-            "lastDataset": "You cannot delete the last remaining dataset."
+            "lastDataset": "You cannot delete the last remaining dataset.",
+            "datasetNameTooLong": "Dataset name must not exceed 100 characters."
         },
         "common": {
             "error": "An unexpected error occurred."

@@ -2,10 +2,20 @@
 import { datasetRepository } from '../db/repositories/datasetRepository.js';
 import { DATASET_FIELDS } from '../config/fields.js';
 
+const MAX_NAME_LENGTH = 100;
+
 function validateName(name) {
-    if (!name?.trim()) {
+    if (typeof name !== 'string' || !name.trim()) {
         throw new Error('validation.datasetNameRequired');
     }
+
+    const normalizedName = name.trim();
+
+    if (normalizedName.length > MAX_NAME_LENGTH) {
+        throw new Error('validation.datasetNameTooLong');
+    }
+
+    return normalizedName;
 }
 
 export const datasetService = {
@@ -14,9 +24,7 @@ export const datasetService = {
     },
 
     async add(name) {
-        validateName(name);
-
-        const normalizedName = name.trim();
+        const normalizedName = validateName(name);
         const datasets = await datasetRepository.getAll();
 
         if (datasets.some(dataset =>
@@ -30,9 +38,7 @@ export const datasetService = {
     },
 
     async update(id, name) {
-        validateName(name);
-
-        const normalizedName = name.trim();
+        const normalizedName = validateName(name);
         const datasets = await datasetRepository.getAll();
 
         const duplicate = datasets.some(dataset =>
