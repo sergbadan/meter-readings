@@ -76,3 +76,23 @@ db.version(3)
                 reading.datasetId = datasetId;
             });
     });
+
+// Version 4: Add external IDs to readings
+db.version(4)
+    .stores({
+        readings: '++id, date, meterId, datasetId, &externalId, [meterId+date], [datasetId+date]'
+    })
+    .upgrade(async tx => {
+        await tx.table('readings')
+            .toCollection()
+            .modify(reading => {
+                if (!reading.externalId) {
+                    reading.externalId = createExternalId();
+                }
+            });
+    });
+
+// Version 5: Add deletion tracking (tombstones)
+db.version(5).stores({
+    deletions: '++id, externalId, entityType, datasetExternalId, deletedAt, [entityType+externalId], [datasetExternalId+deletedAt]'
+});

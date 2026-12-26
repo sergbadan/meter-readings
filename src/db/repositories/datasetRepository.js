@@ -1,6 +1,11 @@
-
 import { db } from '../database.js';
-import { DATASET_FIELDS } from '../../config/fields.js';
+import {
+    DATASET_FIELDS,
+    METER_FIELDS,
+    READING_FIELDS,
+    DELETION_FIELDS,
+    ENTITY_TYPES
+} from '../../config/fields.js';
 
 export const datasetRepository = {
     async getAll() {
@@ -46,18 +51,71 @@ export const datasetRepository = {
             db.datasets,
             db.meters,
             db.readings,
+            db.deletions,
             async () => {
-                await db.readings
-                    .where('datasetId')
-                    .equals(id)
-                    .delete();
+                const dataset = await db.datasets.get(id);
 
-                await db.meters
-                    .where('datasetId')
-                    .equals(id)
-                    .delete();
+                if (!dataset) {
+                    return;
+                }
 
-                return db.datasets.delete(id);
+                const datasetExternalId =
+                    dataset[DATASET_FIELDS.EXTERNAL_ID];
+
+                const meters = await db.meters
+                    .where(METER_FIELDS.DATASET_ID)
+                    .equals(id)
+                    .toArray();
+
+                const readings = await db.readings
+                    .where(READING_FIELDS.DATASET_ID)
+                    .equals(id)
+                    .toArray();
+
+                const deletedAt = new Date().toISOString();
+
+                const tombstones = [
+                    {
+                        [DELETION_FIELDS.EXTERNAL_ID]: datasetExternalId,
+                        [DELETION_FIELDS.ENTITY_TYPE]: ENTITY_TYPES.DATASET,
+                        [DELETION_FIELDS.DATASET_EXTERNAL_ID]: datasetExternalId,
+                        [DELETION_FIELDS.DELETED_AT]: deletedAt
+                    },
+
+                    ...meters.map(meter => ({
+                        [DELETION_FIELDS.EXTERNAL_ID]:
+                            meter[METER_FIELDS.EXTERNAL_ID],
+
+                        [DELETION_FIELDS.ENTITY_TYPE]: ENTITY_TYPES.METER,
+
+                        [DELETION_FIELDS.DATASET_EXTERNAL_ID]: datasetExternalId,
+
+                        [DELETION_FIELDS.DELETED_AT]: deletedAt
+                    })),
+
+                    ...readings.map(reading => ({
+                        [DELETION_FIELDS.EXTERNAL_ID]:
+                            reading[READING_FIELDS.EXTERNAL_ID],
+
+                        [DELETION_FIELDS.ENTITY_TYPE]: ENTITY_TYPES.READING,
+
+                        [DELETION_FIELDS.DATASET_EXTERNAL_ID]: datasetExternalId,
+
+                        [DELETION_FIELDS.DELETED_AT]: deletedAt
+                    }))
+                ];
+
+                await db.deletions.bulkAdd(tombstones);
+
+                await db.readings.bulkDelete(
+                    readings.map(reading => reading[READING_FIELDS.ID])
+                );
+
+                await db.meters.bulkDelete(
+                    meters.map(meter => meter[METER_FIELDS.ID])
+                );
+
+                await db.datasets.delete(id);
             }
         );
     }

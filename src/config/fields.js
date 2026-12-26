@@ -24,5 +24,20 @@ export const READING_FIELDS = Object.freeze({
     DATE: 'date',
     VALUE: 'value',
     CREATED_AT: 'createdAt',
-    UPDATED_AT: 'updatedAt'
+    UPDATED_AT: 'updatedAt',
+    EXTERNAL_ID: 'externalId',
+});
+
+export const DELETION_FIELDS = Object.freeze({
+    ID: 'id',
+    EXTERNAL_ID: 'externalId',
+    ENTITY_TYPE: 'entityType',
+    DATASET_EXTERNAL_ID: 'datasetExternalId',
+    DELETED_AT: 'deletedAt'
+});
+
+export const ENTITY_TYPES = Object.freeze({
+    DATASET: 'dataset',
+    METER: 'meter',
+    READING: 'reading'
 });
